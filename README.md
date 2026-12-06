@@ -18,7 +18,8 @@ A model that looks at a photo and writes a short English caption for it. A froze
 | `IE 7615 Generative Project Milestone 3.pdf` | Milestone 3 report |
 | `figures/` | All plots from the Milestone 3 notebook |
 | `IE 7615 Generative Project Final Report.pdf` | Final report (IEEE format) |
-| `data/` | Cleaned captions and precomputed data from Milestone 1 |
+| `IE 7615 Generative Project Presentation.pdf` | Final presentation slides |
+| `data/` | Data files from Milestone 1 |
 | `requirements.txt` | Python packages |
 
 ## How to run
@@ -26,12 +27,12 @@ All notebooks run on **Google Colab with a T4 GPU**. Run them in this order:
 
 1. **Milestone 1** downloads the COCO caption list and the 1,000 images (~40 MB) and saves `data/captions_clean.csv`, `data/clip_image_embeddings.pt` and `data/gpt2_tokens.pt`.
 2. **Milestone 2** trains the first model (10 epochs, about 10 minutes) and generates captions with three decoding methods.
-3. **Milestone 3** trains the four variants and runs the full evaluation (about 1 hour). If you skip Milestone 1, upload `ie7615_data.zip` (the `data/` folder) to the Colab Files panel first. Result tables are saved as CSV files and figures as PNG files in `data/m3/`.
+3. **Milestone 3** trains the four variants and runs the full evaluation (about 1 hour). It needs the three files saved by Milestone 1: zip the `data/` folder as `ie7615_data.zip` and upload it to the Colab Files panel before running. Result tables are saved as CSV files and figures as PNG files in `data/m3/`.
 
 Packages: `torch`, `transformers`, `peft` (LoRA), `pycocoevalcap` (BLEU, ROUGE-L, CIDEr), `nltk` (METEOR), `pandas`, `numpy`, `matplotlib`, `pillow`, `requests`. Model checkpoints are not included (about 600 MB each).
 
 ## Main results (100 test images)
-| Model | CIDEr (greedy) | CIDEr (beam k=3) | BLEU-4 | CLIPScore |
+| Model | CIDEr (greedy) | CIDEr (beam k=3) | BLEU-4 (greedy) | CLIPScore (greedy) |
 |---|---|---|---|---|
 | retrieval baseline (Milestone 1) | 0.530 | - | 0.124 | 0.777* |
 | prefix + full fine-tuning | 0.639 | 0.725 | 0.195 | 0.689 |
